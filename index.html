@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prerana Vichare — Senior Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0F1A;
+    --panel:#111827;
+    --panel-2:#0D1420;
+    --border:#1E293B;
+    --text:#E7EEF6;
+    --text-dim:#8993A8;
+    --ok:#35D399;
+    --warn:#F5A623;
+    --cyan:#38BDF8;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,15,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-family:var(--font-mono);font-weight:600;font-size:15px;color:var(--text);display:flex;align-items:center;gap:8px;}
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);}
+  .navlinks{display:flex;gap:28px;font-family:var(--font-mono);font-size:13px;color:var(--text-dim);}
+  .navlinks a:hover{color:var(--ok);}
+  @media(max-width:640px){.navlinks{display:none;}}
+
+  /* ---------- TICKER ---------- */
+  .ticker-outer{
+    border-bottom:1px solid var(--border);
+    background:var(--panel-2);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:9px 0;
+  }
+  .ticker-track{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-dim);
+    animation:scroll-left 38s linear infinite;
+  }
+  .ticker-track span{margin-right:36px;}
+  .tk-ok{color:var(--ok);}
+  .tk-warn{color:var(--warn);}
+  .tk-cyan{color:var(--cyan);}
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .ticker-track{animation:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 64px;position:relative;}
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--ok);
+    letter-spacing:.06em;margin-bottom:18px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:'';width:6px;height:6px;background:var(--ok);border-radius:50%;box-shadow:0 0 6px var(--ok);}
+  h1.name{
+    font-family:var(--font-display);font-size:clamp(38px,6vw,64px);
+    font-weight:700;line-height:1.05;letter-spacing:-.01em;margin-bottom:14px;
+  }
+  .role-line{
+    font-family:var(--font-display);font-size:clamp(18px,2.4vw,24px);
+    color:var(--text-dim);font-weight:500;margin-bottom:22px;
+  }
+  .role-line strong{color:var(--cyan);font-weight:600;}
+  .hero p.lede{max-width:620px;color:var(--text-dim);font-size:16px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:13px;padding:12px 20px;border-radius:6px;
+    border:1px solid var(--border);display:inline-flex;align-items:center;gap:8px;
+    transition:all .15s ease;
+  }
+  .btn-primary{background:var(--ok);color:#04140D;border-color:var(--ok);font-weight:600;}
+  .btn-primary:hover{background:#2BBE87;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+  /* ---------- STATS ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;
+    margin-top:56px;
+  }
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--panel);padding:22px 20px;}
+  .stat .num{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text);}
+  .stat .lbl{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-top:4px;letter-spacing:.02em;}
+
+  /* ---------- STAGE RAIL / SECTIONS ---------- */
+  section{padding:78px 0;border-top:1px solid var(--border);position:relative;}
+  .stage{display:flex;gap:28px;align-items:flex-start;}
+  .stage-marker{
+    flex-shrink:0;width:64px;padding-top:4px;
+    font-family:var(--font-mono);font-size:12px;color:var(--text-dim);text-align:right;
+  }
+  .stage-marker .n{display:block;font-size:22px;color:var(--border);font-weight:600;font-family:var(--font-display);}
+  .stage-body{flex:1;min-width:0;}
+  .section-title{font-family:var(--font-display);font-weight:600;font-size:26px;margin-bottom:6px;}
+  .section-sub{color:var(--text-dim);font-size:14px;margin-bottom:32px;}
+  @media(max-width:640px){.stage{flex-direction:column;gap:10px;}.stage-marker{text-align:left;}}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;}
+  @media(max-width:780px){.about-grid{grid-template-columns:1fr;}}
+  .about-grid p{color:var(--text-dim);margin-bottom:14px;font-size:15px;}
+  .about-grid strong{color:var(--text);}
+  .now-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px 22px;
+  }
+  .now-card .tag{font-family:var(--font-mono);font-size:11px;color:var(--warn);letter-spacing:.05em;margin-bottom:8px;}
+  .now-card p{font-size:14px;color:var(--text-dim);margin:0;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-group{margin-bottom:26px;}
+  .skill-group h4{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--cyan);letter-spacing:.04em;
+    margin-bottom:12px;text-transform:uppercase;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);
+    border:1px solid var(--border);background:var(--panel);padding:6px 12px;border-radius:5px;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .job-card{
+    background:var(--panel);border:1px solid var(--border);border-radius:10px;
+    padding:26px 26px 24px;margin-bottom:22px;
+  }
+  .job-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:10px;}
+  .job-title{font-family:var(--font-display);font-size:19px;font-weight:600;}
+  .status-pill{
+    font-family:var(--font-mono);font-size:11px;color:var(--ok);border:1px solid rgba(53,211,153,.35);
+    background:rgba(53,211,153,.08);padding:4px 10px;border-radius:20px;white-space:nowrap;
+  }
+  .job-target{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-bottom:14px;}
+  .job-target b{color:var(--warn);font-weight:600;}
+  .job-card p.desc{color:var(--text-dim);font-size:14.5px;margin-bottom:16px;}
+  .job-metric{
+    font-family:var(--font-mono);font-size:13px;color:var(--cyan);margin-bottom:16px;
+    border-left:2px solid var(--cyan);padding-left:10px;
+  }
+  .job-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .job-repo{font-family:var(--font-mono);font-size:13px;color:var(--text);}
+  .job-repo:hover{color:var(--ok);}
+
+  /* ---------- CERTS / EDU ---------- */
+  .cert-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:640px){.cert-list{grid-template-columns:1fr;}}
+  .cert-item{
+    display:flex;align-items:center;gap:12px;border:1px solid var(--border);background:var(--panel);
+    padding:14px 16px;border-radius:8px;font-size:13.5px;
+  }
+  .cert-item .chk{color:var(--ok);font-family:var(--font-mono);}
+  .edu-item{margin-bottom:14px;}
+  .edu-item .deg{font-weight:600;}
+  .edu-item .meta{font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    text-align:center;padding:56px 24px;background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  }
+  .contact-card h2{font-family:var(--font-display);font-size:30px;margin-bottom:12px;}
+  .contact-card p{color:var(--text-dim);margin-bottom:28px;max-width:480px;margin-left:auto;margin-right:auto;}
+  .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+
+  footer{padding:30px 0;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-dim);border-top:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span>prerana.vichare</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#stack">stack</a>
+      <a href="#projects">projects</a>
+      <a href="#certs">certs</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker-outer">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">pipeline status: accepting new roles</div>
+    <h1 class="name">Prerana Vichare</h1>
+    <div class="role-line">Senior Analyst, Data Engineering @ <strong>Capgemini</strong> — 1y 9m in production data pipelines</div>
+    <p class="lede">I build and repair data pipelines that don't fail quietly — streaming, batch, lineage, and the LLM agents that watch over them. Currently migrating Capgemini's core platform from Dataiku to Databricks. Looking for Senior Data Engineer roles at product and fintech companies in India, or remote.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#projects">View projects →</a>
+      <a class="btn btn-ghost" href="https://github.com/preranavichare01" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/prerana-vichare-7554a4255/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num">1y 9m</div><div class="lbl">PRODUCTION DE EXPERIENCE</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">END-TO-END PLATFORMS SHIPPED</div></div>
+      <div class="stat"><div class="num">9.09</div><div class="lbl">CGPA · BE COMPUTER ENGG.</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">CLOUD / AI CERTIFICATIONS</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="stage">
+      <div class="stage-marker"><span class="n">01</span>INGEST</div>
+      <div class="stage-body">
+        <div class="section-title">About</div>
+        <div class="section-sub">Who's running this pipeline</div>
+        <div class="about-grid">
+          <div>
+            <p>I'm a data engineer who got promoted from <strong>Analyst to Senior Analyst at Capgemini in 8 months</strong>, working on production PySpark and Databricks pipelines on Azure Data Lake Gen2. My day job involves building and hardening pipelines that feed real business decisions — and my side projects exist because I kept running into the same production failure modes and wanted to solve them properly, end to end.</p>
+            <p>Outside work hours I've built three full platforms covering streaming, orchestration, data quality, lineage, and LLM-based ops automation — the kind of production patterns (SCD Type 2, dead-letter queues, schema drift detection, watermarking, row-multiplication tracing) that usually only show up after a few incidents.</p>
+            <p>BE Computer Engineering, Savitribai Phule Pune University (CGPA 9.09), and a Diploma in Computer Technology from MSBTE (96%). Open to Mumbai, Pune, Bangalore, and remote roles.</p>
+          </div>
+          <div class="now-card">
+            <div class="tag">▸ CURRENTLY RUNNING</div>
+            <p><strong style="color:var(--text)">Dataiku → Databricks migration</strong> at Capgemini — re-platforming existing ETL pipelines onto PySpark/Databricks on Azure, with CI/CD via Azure DevOps.</p>
+            <br>
+            <div class="tag">▸ ORIGIN OF PROJECT 3</div>
+            <p>2–3 bad input rows once multiplied into 24+ garbage records through a join explosion across market and language dimensions. Manual root-cause tracing took 2–3 hours. That incident is why the Data Observability Platform exists.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="stage">
+      <div class="stage-marker"><span class="n">02</span>TRANSFORM</div>
+      <div class="stage-body">
+        <div class="section-title">Stack</div>
+        <div class="section-sub">What I use in production vs. what I've built with independently</div>
+
+        <div class="skill-group">
+          <h4>Production — Capgemini</h4>
+          <div class="chips">
+            <span class="chip">PySpark</span><span class="chip">Databricks</span><span class="chip">Azure Data Lake Gen2</span>
+            <span class="chip">Azure DevOps CI/CD</span><span class="chip">Dataiku</span><span class="chip">LangChain</span>
+            <span class="chip">RAG pipelines</span><span class="chip">pgvector</span><span class="chip">GPT-4o</span>
+            <span class="chip">RoBERTa / mBERT</span><span class="chip">Power BI</span><span class="chip">SQL</span><span class="chip">Git</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4>Streaming, orchestration &amp; quality</h4>
+          <div class="chips">
+            <span class="chip">Apache Airflow</span><span class="chip">Apache Kafka</span><span class="chip">Spark Structured Streaming</span>
+            <span class="chip">Delta Lake</span><span class="chip">dbt</span><span class="chip">Snowflake</span>
+            <span class="chip">Great Expectations</span><span class="chip">MLflow</span><span class="chip">Isolation Forest</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h4>Lineage, AI agents &amp; tooling</h4>
+          <div class="chips">
+            <span class="chip">SQLGlot</span><span class="chip">NetworkX</span><span class="chip">HuggingFace embeddings</span>
+            <span class="chip">D3.js</span><span class="chip">Streamlit</span><span class="chip">Docker / Compose</span>
+            <span class="chip">GitHub Actions</span><span class="chip">GCP Cloud Storage</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="stage">
+      <div class="stage-marker"><span class="n">03</span>SERVE</div>
+      <div class="stage-body">
+        <div class="section-title">Projects</div>
+        <div class="section-sub">Three end-to-end platforms, each modeling a real production failure I wanted to solve properly</div>
+
+        <div class="job-card">
+          <div class="job-head">
+            <div class="job-title">Developer Ecosystem Analytics Platform</div>
+            <div class="status-pill">● SUCCESS</div>
+          </div>
+          <div class="job-target">Built for teams like <b>Atlassian · Uber Data Platform · developer-tools companies</b></div>
+          <p class="desc">Ingests live data from three public APIs (Reddit, GitHub, PyPI) to track technology adoption and framework popularity, on a medallion architecture with incremental loads. A GPT-4o agent turns the trends into a weekly Technology Intelligence Report.</p>
+          <div class="job-metric">Production patterns: dead-letter queue · schema drift detection · SCD Type 2 · row-count anomaly alerts to Slack</div>
+          <div class="job-foot">
+            <span class="job-repo">github.com/preranavichare01/developer-ecosystem-analytics</span>
+            <a class="btn btn-ghost" href="https://github.com/preranavichare01/developer-ecosystem-analytics" target="_blank" rel="noopener">View repo →</a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-head">
+            <div class="job-title">Real-Time Payment Operations Intelligence Platform</div>
+            <div class="status-pill">● SUCCESS</div>
+          </div>
+          <div class="job-target">Built for teams like <b>PhonePe · Google Pay · Paytm · Razorpay · Swiggy · Zepto · Blinkit · JP Morgan</b></div>
+          <p class="desc">Streams payment events across UPI, wallets, and card rails through Kafka and Spark Structured Streaming with windowed aggregations and watermarking. A correlation engine isolates whether a failure originates bank-side, NPCI-side, or platform-side.</p>
+          <div class="job-metric">Cross-bank failure correlation in under 60 seconds · Isolation Forest anomaly detection · LangChain ops-report generation · settlement reconciliation</div>
+          <div class="job-foot">
+            <span class="job-repo">github.com/preranavichare01/payment-ops-intelligence</span>
+            <a class="btn btn-ghost" href="https://github.com/preranavichare01/payment-ops-intelligence" target="_blank" rel="noopener">View repo →</a>
+          </div>
+        </div>
+
+        <div class="job-card">
+          <div class="job-head">
+            <div class="job-title">Intelligent Data Observability &amp; Governance Platform</div>
+            <div class="status-pill">● SUCCESS</div>
+          </div>
+          <div class="job-target">Built for teams like <b>JP Morgan · Goldman Sachs · Atlassian · Uber</b> — any org running 20+ pipelines</div>
+          <p class="desc">Parses SQL and dbt models with SQLGlot into a lineage graph in NetworkX. A row-multiplication tracer finds the root cause when a handful of bad rows explode into hundreds through a join, and a schema-change impact analyzer flags downstream breakages before deployment.</p>
+          <div class="job-metric">Root-cause tracing: 2–3 hours (manual) → under 60 seconds · YAML data contracts in Git · AI-generated incident runbooks · compliance audit trail</div>
+          <div class="job-foot">
+            <span class="job-repo">github.com/preranavichare01/data-observability-platform</span>
+            <a class="btn btn-ghost" href="https://github.com/preranavichare01/data-observability-platform" target="_blank" rel="noopener">View repo →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="stage">
+      <div class="stage-marker"><span class="n">04</span>VALIDATE</div>
+      <div class="stage-body">
+        <div class="section-title">Certifications &amp; education</div>
+        <div class="section-sub">Schema validated ✓</div>
+
+        <div class="cert-list">
+          <div class="cert-item"><span class="chk">✓</span> Databricks Generative AI Engineer Associate</div>
+          <div class="cert-item"><span class="chk">✓</span> Microsoft Azure AI Fundamentals (AI-900)</div>
+          <div class="cert-item"><span class="chk">✓</span> Microsoft Azure Fundamentals (AZ-900)</div>
+          <div class="cert-item"><span class="chk">✓</span> Google Professional Cloud Developer</div>
+          <div class="cert-item"><span class="chk">✓</span> Oracle SQL Expert</div>
+          <div class="cert-item"><span class="chk">✓</span> Google Cloud Digital Leader</div>
+        </div>
+
+        <br>
+
+        <div class="edu-item">
+          <div class="deg">BE, Computer Engineering</div>
+          <div class="meta">Savitribai Phule Pune University · CGPA 9.09</div>
+        </div>
+        <div class="edu-item">
+          <div class="deg">Diploma in Computer Technology</div>
+          <div class="meta">MSBTE · 96%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="stage">
+      <div class="stage-marker"><span class="n">05</span>SINK</div>
+      <div class="stage-body">
+        <div class="contact-card">
+          <h2>Let's talk</h2>
+          <p>Open to Senior Data Engineer roles in Mumbai, Pune, Bangalore, or remote. Applications going out August 2026.</p>
+          <div class="contact-links">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/prerana-vichare-7554a4255/" target="_blank" rel="noopener">Message on LinkedIn</a>
+            <a class="btn btn-ghost" href="https://github.com/preranavichare01" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="mailto:preranavichare03@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>built with pyspark, kafka, and too much coffee — © 2026 prerana vichare</footer>
+
+<script>
+  const events = [
+    ['05:42:11', 'INFO', 'ingest.reddit_api', 'rows=12,480', 'tk-ok'],
+    ['05:42:14', 'INFO', 'schema_drift.detect', 'no_drift_detected', 'tk-ok'],
+    ['05:42:19', 'WARN', 'dlq.route', '3 malformed rows quarantined', 'tk-warn'],
+    ['05:42:26', 'INFO', 'correlation_engine.upi', 'failure_source=bank_side · 41s', 'tk-cyan'],
+    ['05:42:33', 'INFO', 'lineage.trace', '24 downstream rows → root cause found in 58s', 'tk-ok'],
+    ['05:42:41', 'INFO', 'scd2.merge', 'dim_pipeline updated', 'tk-ok'],
+    ['05:42:47', 'INFO', 'agent.gpt4o', 'weekly intelligence report generated', 'tk-cyan'],
+  ];
+  const track = document.getElementById('tickerTrack');
+  function renderEvents(){
+    return events.map(([t, lvl, job, msg, cls]) =>
+      `<span>${t} <span class="${cls}">${lvl}</span> ${job} — ${msg} ✓</span>`
+    ).join('');
+  }
+  track.innerHTML = renderEvents() + renderEvents();
+</script>
+
+</body>
+</html>
